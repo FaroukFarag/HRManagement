@@ -5,6 +5,8 @@ using HRManagement.Application.AutoMapper.Roles;
 using HRManagement.Application.AutoMapper.Shared;
 using HRManagement.Application.AutoMapper.Users;
 using HRManagement.Application.Configurations;
+using HRManagement.Application.Factories.Implementations.Employees;
+using HRManagement.Application.Factories.Interfaces.Employees;
 using HRManagement.Application.Interfaces.Abstraction;
 using HRManagement.Application.Interfaces.Employees;
 using HRManagement.Application.Interfaces.Roles;
@@ -15,6 +17,7 @@ using HRManagement.Application.Services.Employees;
 using HRManagement.Application.Services.Roles;
 using HRManagement.Application.Services.Shared;
 using HRManagement.Application.Services.Users;
+using HRManagement.Application.Strategies.Employees;
 using HRManagement.Application.Validators.Employees;
 using HRManagement.Application.Validators.Roles;
 using HRManagement.Application.Validators.Users;
@@ -27,6 +30,7 @@ using HRManagement.Domain.Interfaces.Repositories.Employees;
 using HRManagement.Domain.Interfaces.Repositories.Roles;
 using HRManagement.Domain.Interfaces.Repositories.Users;
 using HRManagement.Domain.Interfaces.Specifications.Absraction;
+using HRManagement.Domain.Interfaces.Strategies.Employees;
 using HRManagement.Domain.Interfaces.UnitOfWork;
 using HRManagement.Domain.Models.Roles;
 using HRManagement.Domain.Models.Users;
@@ -36,6 +40,7 @@ using HRManagement.Infrastructure.Data.Repositories.Abstraction;
 using HRManagement.Infrastructure.Data.Repositories.Employees;
 using HRManagement.Infrastructure.Data.Repositories.Roles;
 using HRManagement.Infrastructure.Data.Repositories.Users;
+using HRManagement.Infrastructure.Data.Strategies.Employees;
 using HRManagement.Infrastructure.Data.UnitOfWork;
 using HRManagement.WebApi.Middlewares.Exceptions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -59,7 +64,7 @@ public static class DependencyContainer
 
     public static void RegisterServices(this IServiceCollection services)
     {
-        services.AddScoped(typeof(IBaseService<,,>), typeof(BaseService<,,>))
+        services.AddScoped(typeof(IBaseService<,,,,,>), typeof(BaseService<,,,,,>))
             .AddScoped<ITokensService, TokensService>()
             .AddScoped<IUserService, UserService>()
             .AddScoped<IRoleService, RoleService>()
@@ -80,6 +85,9 @@ public static class DependencyContainer
         services.AddScoped(typeof(IBaseRepository<,>), typeof(BaseRepository<,>))
             .AddScoped<IUserRepository, UserRepository>()
             .AddScoped<IRoleRepository, RoleRepository>()
+            .AddScoped<ICitizenEmployeeRepository, CitizenEmployeeRepository>()
+            .AddScoped<IResidentEmployeeRepository, ResidentEmployeeRepository>()
+            .AddScoped<IOverseasEmployeeRepository, OverseasEmployeeRepository>()
             .AddScoped<IEmployeeRepository, EmployeeRepository>();
     }
 
@@ -92,6 +100,22 @@ public static class DependencyContainer
     public static void RegisterUnitOfWork(this IServiceCollection services)
     {
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+    }
+
+    public static IServiceCollection RegisterStrategies(this IServiceCollection services)
+    {
+        services.AddScoped<IResidencyStrategy, CitizenResidencyStrategy>();
+        services.AddScoped<IResidencyStrategy, ResidentResidencyStrategy>();
+        services.AddScoped<IResidencyStrategy, OverseasResidencyStrategy>();
+
+        services.AddScoped<ResidencyStrategyFactory>();
+
+        return services;
+    }
+
+    public static void RegisterFactories(this IServiceCollection services)
+    {
+        services.AddScoped<IEmployeeFactory, EmployeeFactory>();
     }
 
     public static void RegisterAutoMapper(this IServiceCollection services)

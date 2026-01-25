@@ -9,7 +9,8 @@ namespace HRManagement.WebApi.Controllers.Roles;
 [Route("api/[controller]")]
 [ApiController]
 public class RolesController(IRoleService service) :
-    BaseController<IRoleService, Role, RoleDto, int>(service)
+    BaseController<IRoleService, RoleDto, RoleDto, RoleDto, RoleDto, Role,
+        int>(service)
 {
 }
 

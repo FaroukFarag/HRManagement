@@ -8,7 +8,8 @@ namespace HRManagement.WebApi.Controllers.Employees;
 
 [Route("api/[controller]")]
 [ApiController]
-public class EmployeesController(IEmployeeService service)
-    : BaseController<IEmployeeService, Employee, EmployeeDto, int>(service)
+public class EmployeesController(IEmployeeService service) :
+    BaseController<IEmployeeService, CreateEmployeeDto, EmployeeDto, EmployeeDto,
+        EmployeeDto, Employee, int>(service)
 {
 }

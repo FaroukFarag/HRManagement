@@ -2,7 +2,7 @@
 
 namespace HRManagement.Domain.Models.Employees;
 
-public class EmployeeResidencyDetails : BaseModel<int>
+public class ResidencyDetails : BaseModel<int>
 {
     public string City { get; set; } = default!;
     public string Address1 { get; set; } = default!;

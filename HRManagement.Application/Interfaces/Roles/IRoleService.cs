@@ -4,6 +4,7 @@ using HRManagement.Domain.Models.Roles;
 
 namespace HRManagement.Application.Interfaces.Roles;
 
-public interface IRoleService : IBaseService<Role, RoleDto, int>
+public interface IRoleService : IBaseService<RoleDto, RoleDto, RoleDto, RoleDto,
+    Role, int>
 {
 }

@@ -1,9 +1,14 @@
-﻿namespace HRManagement.Domain.Models.Employees;
+﻿using HRManagement.Domain.Models.Abstraction;
 
-public class ResidentEmployee : NonCitizenEmployee
+namespace HRManagement.Domain.Models.Employees;
+
+public class ResidentEmployee : BaseModel<int>
 {
-    public string IqamaNumber { get; set; } = default!;
-    public string IqamaPlaceOfIssue { get; set; } = default!;
+    public string IqamaNumber { get; set; } = string.Empty;
+    public string IqamaPlaceOfIssue { get; set; } = string.Empty;
     public DateOnly IqamaDateOfIssue { get; set; }
     public DateOnly IqamaExpiryDate { get; set; }
+    public int EmployeeId { get; set; }
+
+    public Employee Employee { get; set; } = default!;
 }
